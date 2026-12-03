@@ -48,12 +48,6 @@
                 "smithy.api#pattern": "^[A-Za-z0-9 ]+$"
             }
         },
-        "example.weather#CitySummaries": {
-            "type": "list",
-            "member": {
-                "target": "example.weather#CitySummary"
-            }
-        },
         "example.weather#CitySummary": {
             "type": "structure",
             "members": {
@@ -245,7 +239,7 @@
                     "target": "smithy.api#String"
                 },
                 "items": {
-                    "target": "example.weather#CitySummaries",
+                    "target": "example.weather#_SyntheticListOf_CitySummary",
                     "traits": {
                         "smithy.api#required": {}
                     }
@@ -289,6 +283,15 @@
                     "outputToken": "nextToken",
                     "pageSize": "pageSize"
                 }
+            }
+        },
+        "example.weather#_SyntheticListOf_CitySummary": {
+            "type": "list",
+            "member": {
+                "target": "example.weather#CitySummary"
+            },
+            "traits": {
+                "smithy.api#synthetic": {}
             }
         }
     }

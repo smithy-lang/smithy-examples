@@ -90,13 +90,8 @@ operation ListCities {
         nextToken: String
 
         @required
-        items: CitySummaries
+        items: [CitySummary]
     }
-}
-
-// CitySummaries is a list of CitySummary structures.
-list CitySummaries {
-    member: CitySummary
 }
 
 // CitySummary contains a reference to a City.

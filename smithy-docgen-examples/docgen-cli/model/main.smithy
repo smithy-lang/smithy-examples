@@ -161,11 +161,11 @@ operation PutPerson {
 
         @notProperty
         @httpQueryParams
-        queryParams: MapListString
+        queryParams: {String: ListOfString}
 
         @notProperty
         @httpPrefixHeaders("X-Custom-")
-        headers: StringMap
+        headers: {String: String}
 
         @notProperty
         @recommended
@@ -234,7 +234,7 @@ operation ListPeople {
 
     output := {
         @required
-        people: PersonList
+        people: [PersonSummary]
 
         nextToken: String
     }
@@ -326,10 +326,6 @@ blob Binary
 /// Image data stream
 @streaming
 blob Stream
-
-list PersonList {
-    member: PersonSummary
-}
 
 @references([
     {
@@ -449,16 +445,6 @@ structure RetiredStatus {
 
     @length(max: 200)
     previousEmployer: String
-}
-
-map StringMap {
-    key: String
-    value: String
-}
-
-map MapListString {
-    key: String
-    value: ListOfString
 }
 
 @uniqueItems
