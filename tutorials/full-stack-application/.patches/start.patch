@@ -105,7 +105,7 @@ index 3dd6c49..25cc77f 100644
 --- a/smithy/model/coffee.smithy
 +++ b/smithy/model/coffee.smithy
 @@ -1,26 +1,3 @@
- $version: "2.0"
+ $version: "2"
  
  namespace com.example
 -
@@ -136,7 +136,7 @@ index 2e2b0f4..25cc77f 100644
 --- a/smithy/model/main.smithy
 +++ b/smithy/model/main.smithy
 @@ -1,32 +1,3 @@
- $version: "2.0"
+ $version: "2"
  
  namespace com.example
 -
@@ -173,7 +173,7 @@ index 77e080f..25cc77f 100644
 --- a/smithy/model/order.smithy
 +++ b/smithy/model/order.smithy
 @@ -1,83 +1,3 @@
- $version: "2.0"
+ $version: "2"
  
  namespace com.example
 -

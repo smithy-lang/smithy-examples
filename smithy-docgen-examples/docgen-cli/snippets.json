@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "snippets": {
+    "smithy.example#PeopleDirectory": {
+      "smithy.example#PutPerson": [
+        {
+          "targetId": "Create person with profile",
+          "title": "Request (restJson1)",
+          "protocol": "aws.protocols#restJson1",
+          "files": [
+            {
+              "language": "http",
+              "filename": "request",
+              "content": "PUT /people/user?favoriteColor=blue HTTP/1.1\nHost: user.example.com\nContent-Type: application/json\nContent-Length: 500\nContent-MD5: fVfA+/K9eGG/CVTn8vrTHw==\n\n{\n  \"Age\": 30,\n  \"birthday\": \"1994-01-15T10:30:00Z\",\n  \"profile\": {\n    \"completenessScore\": 85,\n    \"displayName\": \"Test User\",\n    \"skills\": [\n      \"Python\",\n      \"AWS\",\n      \"Docker\"\n    ],\n    \"socialProfiles\": {\n      \"linkedin\": {\n        \"url\": \"https://linkedin.com/in/example\",\n        \"lastUpdated\": 1640995200,\n        \"followerCount\": 250\n      }\n    },\n    \"employmentStatus\": {\n      \"employed\": {\n        \"company\": \"Example Corp\",\n        \"jobTitle\": \"Engineer\"\n      }\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "targetId": "Create person with profile",
+          "title": "Response (restJson1)",
+          "protocol": "aws.protocols#restJson1",
+          "files": [
+            {
+              "language": "http",
+              "filename": "response",
+              "content": "HTTP/1.1 200 OK\nContent-Type: application/json\nX-Favorite-Color: blue\nContent-Length: 336\n\n{\n  \"name\": \"testuser\",\n  \"Age\": 30,\n  \"birthday\": 758629800,\n  \"profile\": {\n    \"completenessScore\": 85,\n    \"displayName\": \"Test User\",\n    \"skills\": [\n      \"Python\",\n      \"AWS\",\n      \"Docker\"\n    ],\n    \"employmentStatus\": {\n      \"employed\": {\n        \"company\": \"Example Corp\",\n        \"jobTitle\": \"Engineer\"\n      }\n    }\n  }\n}"
+            }
+          ]
+        },
+        {
+          "targetId": "Invalid name format",
+          "title": "Request (restJson1)",
+          "protocol": "aws.protocols#restJson1",
+          "files": [
+            {
+              "language": "http",
+              "filename": "request",
+              "content": "PUT /people/user123?favoriteColor=red HTTP/1.1\nHost: user123.example.com\nContent-Type: application/json\nContent-Length: 15\nContent-MD5: 9XWOcFt0pEj4QNGLyEZ7Yg==\n\n{\n  \"Age\": 25\n}"
+            }
+          ]
+        },
+        {
+          "targetId": "Invalid name format",
+          "title": "Response (restJson1)",
+          "protocol": "aws.protocols#restJson1",
+          "files": [
+            {
+              "language": "http",
+              "filename": "response",
+              "content": "HTTP/1.1 403 Forbidden\nContent-Type: application/json\nX-Amzn-Errortype: ValidationError\nContent-Length: 98\n\n{\n  \"message\": \"Invalid name format. Name must contain only letters.\",\n  \"resourceId\": \"user123\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
